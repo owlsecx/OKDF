@@ -1,0 +1,6 @@
+/OKDF
+*.exe
+*.test
+*.out
+dist/
+build/
