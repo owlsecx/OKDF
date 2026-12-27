@@ -9,11 +9,11 @@ derive · verify · benchmark · storage strings · scriptable</p>
   <img src="https://img.shields.io/badge/License-GPL--3.0--only-0a0a0a?style=flat-square&labelColor=b30000" alt="License GPL-3.0-only"/>
   <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OKDF/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OKDF/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -45,6 +45,9 @@ I kept reaching for throwaway scripts every time I needed to sanity-check a PBKD
 - **PBKDF2** — SHA-256 / SHA-512, configurable iterations, hex salt or random
 - **HKDF** — expand IKM with info/salt into a fixed-length key
 - **Verify** — check a password against a `pbkdf2_sha256$…` storage string
+- **Wordlist audit** — `--verify STR --wordlist FILE` tries every candidate in a
+  wordlist against a pbkdf2 storage string and reports the match (offline audit;
+  exit 0 = found, 1 = exhausted, 2 = bad input)
 - **Benchmark** — how many iterations your machine can afford for a time budget
 - Interactive menu with notes on scrypt, Argon2id and bcrypt
 - Scriptable quiet mode for pipelines
@@ -62,7 +65,7 @@ I kept reaching for throwaway scripts every time I needed to sanity-check a PBKD
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OKDF` from the
-[v1.0 release](https://github.com/owlsecx/OKDF/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OKDF/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OKDF
@@ -96,6 +99,9 @@ OKDF --hkdf --ikm master-secret --info "tls key" --len 48
 
 # verify a password against a stored PBKDF2 string
 OKDF --verify 'pbkdf2_sha256$200000$...$...' --password hunter2
+
+# offline audit: try a wordlist against a stored PBKDF2 string
+OKDF --verify 'pbkdf2_sha256$200000$...$...' --wordlist rockyou.txt
 
 # "how many iterations can I afford?"
 OKDF --benchmark

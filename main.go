@@ -39,6 +39,7 @@ func usage() {
 	fmt.Println("    --pbkdf2            derive a key with PBKDF2 (needs --password)")
 	fmt.Println("    --hkdf             derive output with HKDF (needs --ikm)")
 	fmt.Println("    --verify STR       verify --password against a pbkdf2 storage string")
+	fmt.Println("    --verify STR --wordlist FILE   audit the storage string against a wordlist")
 	fmt.Println("    --benchmark        print a PBKDF2 iteration/time calibration table")
 	fmt.Println()
 	sec("PARAMETERS")
@@ -62,6 +63,7 @@ func usage() {
 	fmt.Println("    " + APPNAME + " --pbkdf2 --password hunter2 --salt 0011223344556677 --quiet")
 	fmt.Println("    " + APPNAME + " --hkdf --ikm master-secret --info \"tls key\" --len 48")
 	fmt.Println("    " + APPNAME + " --verify 'pbkdf2_sha256$200000$...$...' --password hunter2")
+	fmt.Println("    " + APPNAME + " --verify 'pbkdf2_sha256$200000$...$...' --wordlist rockyou.txt")
 	fmt.Println("    " + APPNAME + " --benchmark")
 	fmt.Println()
 	rule()
@@ -106,9 +108,11 @@ func main() {
 		fDemo  = flag.Bool("demo", false, "")
 		fSelf  = flag.Bool("selftest", false, "")
 		fVerN  = flag.Bool("version", false, "")
+		fWL    = flag.String("wordlist", "", "")
 	)
 	flag.Usage = usage
 	flag.Parse()
+	flagWordlist = *fWL
 	if *fNoCol {
 		noColor = true
 	}
@@ -135,6 +139,9 @@ func main() {
 		table([]string{"Iterations", "Time (SHA-256)"}, rows)
 		return
 	case *fVer != "":
+		if flagWordlist != "" {
+			os.Exit(runAudit(*fVer, flagWordlist))
+		}
 		ok, err := verifyStorage(*fVer, *fPw)
 		if err != nil {
 			errMsg(err.Error())

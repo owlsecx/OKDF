@@ -157,7 +157,7 @@ const (
 	SUITE   = "Owl Crypto Suite"
 	TAGLINE = "PBKDF2 · HKDF Key-Derivation Playground"
 	SUBLINE = "PBKDF2 · HKDF · Verify · Cost calibration · Storage strings · Reference"
-	VERSION = "1.0"
+	VERSION = "2.0.0"
 	AUTHOR  = "khaled.s.haddad"
 	WEBSITE = "owlsec.org"
 )
